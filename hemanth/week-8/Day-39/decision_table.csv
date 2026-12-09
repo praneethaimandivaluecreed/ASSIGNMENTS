@@ -1,0 +1,8 @@
+Decision,Selected choice,Reason,Trade-off / note
+Source,JSON file source,Inspectable event records,Kafka is more typical for broker-based event ingestion
+Schema,Explicit StructType,Stable types; avoids inference,Update schema deliberately when source changes
+Trigger,Processing time 30 seconds,Continuous micro-batches,Use availableNow for finite backlog
+Output mode,Append,Emit finalized windows,Update for changed rows; Complete for full result table
+Watermark,10 minutes,Bounds state and tolerates bounded lateness,Actual acceptance depends on watermark progress
+Window,10-minute tumbling,Non-overlapping intervals,Sliding windows overlap and cost more
+Checkpoint,Persistent dedicated directory,Recovery of progress and state,Do not delete or reuse for unrelated query
